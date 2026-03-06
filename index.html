@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+<meta charset="UTF-8">
+<title>Designer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline class="background-video">
+<source src="Sequence 01.mp4" type="video/mp4">
+</video>
+
+<div class="gradient"></div>
+
+<img src="Untitled-2.png" class="video-bg">
+
+<div class="texto">
+designer-gráfico-que-dá<br>
+-vida-ao-estático-apaixonado<br>
+-por-bolo-do-caco-editorial<br>
+-fotografia-motion-e-web
+</div>
+
+<img src="2x/Artboard 4@2x.png" class="initial-img">
+
+<script>
+
+/* cursor move */
+
+const video=document.querySelector(".video-bg");
+
+document.addEventListener("mousemove",(e)=>{
+
+let x=(e.clientX-window.innerWidth/2)*0.25;
+let y=(e.clientY-window.innerHeight/2)*0.25;
+
+video.style.transform=
+`translate(${x}px,${y}px) scale(1.05)`;
+
+});
+
+/* gradient cursor */
+
+const gradient=document.querySelector(".gradient");
+
+document.addEventListener("mousemove",(e)=>{
+
+let x=(e.clientX/window.innerWidth)*100;
+let y=(e.clientY/window.innerHeight)*100;
+
+gradient.style.background=
+`radial-gradient(circle at ${x}% ${y}%, #0013ff 0%, #000 60%)`;
+
+});
+
+/* spawn images */
+
+document.addEventListener("click",function(){
+
+let img=document.createElement("img");
+
+img.src="Untitled-2.png";
+img.className="spawn-img";
+
+img.style.left=Math.random()*90+"%";
+
+let scale=0.9+Math.random()*0.4;
+let rot=Math.random()*40-20;
+
+img.style.transform=
+`translateX(-50%) scale(${scale}) rotate(${rot}deg)`;
+
+img.style.animationDuration=
+(1.2+Math.random()*0.5)+"s";
+
+document.body.appendChild(img);
+
+});
+
+</script>
+
+</body>
+</html>
